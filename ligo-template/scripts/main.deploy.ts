@@ -1,18 +1,17 @@
 import { InMemorySigner } from '@taquito/signer';
 import { TezosToolkit } from '@taquito/taquito';
-import * as dotenv from 'dotenv'
+import { requireEnv } from './env';
 import compiled from '../compiled/main.json';
-
-dotenv.config(({ path: __dirname + '/../../.env' }))
 
 const Tezos = new TezosToolkit("http://localhost:20000");
 
-const prk: string = process.env.ADMIN_PRK;
+const prk = requireEnv('ADMIN_PRK');
+const address = requireEnv('ADMIN_ADDRESS');
 const signature = new InMemorySigner(prk);
 Tezos.setProvider({ signer: signature })
 
 Tezos.tz
-    .getBalance(process.env.ADMIN_ADDRESS)
+    .getBalance(address)
     .then((balance) => console.log(`Signer balance : ${balance.toNumber() / 1000000} ꜩ`))
     .catch((error) => console.log(JSON.stringify(error)));
 

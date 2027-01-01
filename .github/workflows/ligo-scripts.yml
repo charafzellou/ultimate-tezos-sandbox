@@ -1,0 +1,26 @@
+name: LIGO deploy scripts
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ligo-template
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: ligo-template/.nvmrc
+      - run: corepack enable
+      - run: yarn install --frozen-lockfile --ignore-scripts
+      - run: node --test tests/env.test.js
