@@ -3,6 +3,7 @@ LIGO_VER=0.72.0
 LIGO=docker run --platform linux/amd64 --rm -v "$(PWD)":"$(PWD)" -w "$(PWD)" ligolang/ligo:$(LIGO_VER)
 PROTOCOL_OPT=--protocol nairobi
 JSON_OPT=--michelson-format json
+OPEN=$(if $(filter Darwin,$(shell uname -s)),open,xdg-open)
 
 ##########################################
 
@@ -13,18 +14,22 @@ help:
 
 ##########################################
 
-init-archetype: yarn-install sandbox-pull sandbox-start
+init-archetype:
 	@echo "Setting up the Archetype template..."
 	@rm -rf ligo-template
-	@mv archetype-template/* ./
+	@cp -R archetype-template/. ./
 	@rm -rf archetype-template
+	@test -f .env || cp .env.dist .env
+	@$(MAKE) yarn-install sandbox-pull sandbox-start
 
-init-ligo: yarn-install sandbox-pull sandbox-start
+init-ligo:
 	@echo "Setting up the LIGO template..."
 	@rm -rf archetype-template
-	@mv ligo-template/* ./
+	@cp -R ligo-template/. ./
 	@rm -rf ligo-template
-	
+	@test -f .env || cp .env.dist .env
+	@$(MAKE) yarn-install sandbox-pull sandbox-start
+
 ##########################################
 
 yarn-install:
@@ -33,17 +38,17 @@ yarn-install:
 
 ##########################################
 
-archetype-compile: contracts/main.mligo
+archetype-compile: contracts/helloworld.arl
 	@echo "Compiling smart contract to Michelson..."
 	@npm run compile
 
-archetype-genbinding: tests/main.test.mligo
+archetype-genbinding: contracts/helloworld.arl
 	@npm run gen-binding
 
-archetype-test: tests/main.test.mligo
+archetype-test: tests/main.test.ts
 	@npm run test
 
-archetype-deploy: scripts/main.deploy.ts
+archetype-deploy: contracts/helloworld.arl
 	@npm run deploy
 
 ##########################################
@@ -67,7 +72,7 @@ sandbox-pull:
 sandbox-start:
 	@COMPOSE_PROJECT_NAME=bcdbox TAG=$(BCD_TAG) docker-compose -f docker-compose.yaml up -d
 	@echo "GUI is available at http://localhost:8000/"
-	@open "http://localhost:8000/"
+	@$(OPEN) "http://localhost:8000/" || true
 
 sandbox-stop:
 	@COMPOSE_PROJECT_NAME=bcdbox TAG=$(BCD_TAG) docker-compose -f docker-compose.yaml stop
