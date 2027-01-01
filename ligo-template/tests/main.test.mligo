@@ -1,4 +1,4 @@
-#import "../src/main.mligo" "Main"
+#import "../contracts/main.mligo" "Main"
 
 (* Tests for main access point *)
 
