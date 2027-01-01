@@ -19,7 +19,7 @@
 		"eslint-plugin-prettier": "^5.0.0",
     "@completium/archetype-ts-types": "^0.1.8",
     "@completium/completium-cli": "^0.4.89",
-    "@completium/experiment-ts": "^0.1.13",
+    "@completium/experiment-ts": "^1.0.3",
     "@types/mocha": "^10.0.1",
     "@types/node": "^20.5.9",
     "eslint": "^8.48.0",
