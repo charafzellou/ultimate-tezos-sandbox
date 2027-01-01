@@ -1,3 +1,5 @@
+import { requireEnv } from './env';
+
 type AccountsConf = {
     [key: string]: Accounts;
 };
@@ -11,40 +13,30 @@ export type Account = {
     sk?: string;
 };
 
-// These accounts are used by deploy scripts and integration tests
+// These accounts are used by deploy scripts and integration tests.
+// Secret keys never live in the repository: they are read from the environment
+// (see .env.dist) and only when an account is actually used.
+
+const fromEnv = (prefix: string): Account => ({
+    get pkh() {
+        return requireEnv(`${prefix}_ADDRESS`);
+    },
+    get sk() {
+        return requireEnv(`${prefix}_SK`);
+    },
+});
 
 const accounts: AccountsConf = {
     sandbox: {
-        admin: {
-            pkh: "tz1VSUr8wwNhLAzempoch5d6hLRiTh8Cjcjb",
-            sk: "edsk3QoqBuvdamxouPhin7swCvkQNgq4jP5KZPbwWNnwdZpSpJiEbq",
-        },
-        artco: {
-            pkh: "tz1aSkwEot3L2kmUvcoxzjMomb9mvBNuzFK6",
-            sk: "edsk3RFfvaFaxbHx8BMtEW1rKQcPtDML3LXjNqMNLCzC3wLC1bWbAt",
-        },
-        creator: {
-            pkh: "tz1NqAqCgKDbma4oDGtJzZ6jMpT2Yf3LvjVQ",
-            sk: "edsk3RhWtM3yqsp1qRj1VDR83XzanEMnvg7BwnePTu9ESE1KR39vBG",
-        },
-        user: {
-            pkh: "tz1heWEsRWZz77PgAdZqBLXoUgXePe8TQixB",
-            sk: "edsk3RfpoFRtkizoSxkTMyV9vCfkQGACWe6ve91d4hgdGz9jhQnbzu",
-        },
+        admin: fromEnv('SANDBOX_ADMIN'),
+        artco: fromEnv('SANDBOX_ARTCO'),
+        creator: fromEnv('SANDBOX_CREATOR'),
+        user: fromEnv('SANDBOX_USER'),
     },
     ghostnet: {
-        admin: {
-            pkh: "tz1UxbPFjP22Hmc4tz2cxEXUx3cz17W4L7ow",
-            sk: "edskRgwZgrAsBSN4tN3b6iy6opofPVxsRkn2obRkP156p6bkprxL98hZyxExv6LyBm82BkAYo97uWyZgy96rDjuVM5FehPQMz2",
-        },
-        artco: {
-            pkh: "tz1iv68Lbh4v3PWeY7SypNMHgJ78DnS846fB",
-            sk: "edskRwvobw55Fi53ikwAfo3LHwm74Dx4DwhKmM1Bz957TcVgGFhC9Ujnqq6tin4giethoLQCnfULNzGFQWxYqkKaFQbqX7euWu",
-        },
-        user: {
-            pkh: "tz1WXJFG5GNMQ7uTAfSUsgFHXSF33Jur99QC",
-            sk: "edsk2gAAMBQ5eVRcgnmbb2vsFYSG4khtoNjbZ1Xx7bezC6Swn9rnYa",
-        },
+        admin: fromEnv('GHOSTNET_ADMIN'),
+        artco: fromEnv('GHOSTNET_ARTCO'),
+        user: fromEnv('GHOSTNET_USER'),
     },
     mainnet: {
         artco: {
