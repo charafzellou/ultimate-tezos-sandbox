@@ -1,16 +1,28 @@
-name: Github Actions
+name: LIGO contract
 
 on:
+  pull_request:
   push:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ligo-template
 
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v2
-    - name: Build
-      run: make
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Compile
+        run: >-
+          docker run --rm -v "$PWD":"$PWD" -w "$PWD" ligolang/ligo:0.72.0
+          compile contract contracts/main.mligo -e main --protocol nairobi
+      - name: Test
+        run: make -f ../Makefile ligo-test
