@@ -17,7 +17,7 @@
   "dependencies": {
 		"eslint-config-prettier": "^9.0.0",
 		"eslint-plugin-prettier": "^5.5.7",
-    "@completium/archetype-ts-types": "^0.1.8",
+    "@completium/archetype-ts-types": "^0.1.13",
     "@completium/completium-cli": "^0.4.89",
     "@completium/experiment-ts": "^0.1.13",
     "@types/mocha": "^10.0.1",
