@@ -16,7 +16,7 @@
   "license": "AGPL-3.0-or-later",
   "dependencies": {
 		"eslint-config-prettier": "^9.0.0",
-		"eslint-plugin-prettier": "^5.0.0",
+		"eslint-plugin-prettier": "^5.5.7",
     "@completium/archetype-ts-types": "^0.1.8",
     "@completium/completium-cli": "^0.4.89",
     "@completium/experiment-ts": "^0.1.13",
