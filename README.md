@@ -48,7 +48,7 @@ The LIGO deploy script (`npm run deploy`) sends to `http://localhost:20000` and 
 | `ligo-template/` | Counter with `Increment`, `Decrement` and `Reset` | see below |
 | `archetype-template/` | `helloworld.arl`, a set of variables of different types with entrypoints to change them | `npm run compile`, `npm run gen-binding`, `npm run test`, `npm run deploy` |
 
-The Archetype test deploys the contract to `http://localhost:20000`.
+Before the first Archetype command, run `npx completium-cli init` in the template folder. Completium then points to the public Ghostnet network, so run `npx completium-cli set endpoint http://localhost:20000` before `npm run deploy` to deploy to the sandbox. The Archetype test uses `http://localhost:20000` by itself.
 
 For LIGO, compile from the template folder:
 
